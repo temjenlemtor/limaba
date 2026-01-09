@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Futuristic Ticket Booking</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Neon Animated Background -->
+<canvas id="backgroundCanvas"></canvas>
+
+<!-- Signup Panel -->
+<div class="panel" id="signupPanel">
+  <h1>🎟️ ticket booking</h1>
+  <form id="signupForm">
+    <div class="input-group">
+      <input type="text" id="fullName" required placeholder=" ">
+      <label for="fullName">Full Name</label>
+    </div>
+    <div class="input-group">
+      <input type="email" id="email" required placeholder=" ">
+      <label for="email">Email</label>
+    </div>
+    <div class="input-group">
+      <input type="password" id="password" required placeholder=" ">
+      <label for="password">Password</label>
+    </div>
+    <div class="input-group">
+      <input type="password" id="confirmPassword" required placeholder=" ">
+      <label for="confirmPassword">Confirm Password</label>
+    </div>
+    <div class="input-group">
+      <input type="tel" id="phone" required placeholder=" ">
+      <label for="phone">Phone Number</label>
+    </div>
+    <button type="submit">Sign Up</button>
+  </form>
+  <div id="signupMessage" class="message"></div>
+</div>
+
+<!-- Booking Panel -->
+<div class="panel" id="bookingPanel">
+  <h1>🎫 Book Your Tickets</h1>
+  <form id="bookingForm">
+    <div class="input-group">
+      <select id="eventSelect" required>
+        <option value="" disabled selected>Select Event</option>
+        <option value="Concert">Concert</option>
+        <option value="Theater Play">Theater Play</option>
+        <option value="Movie Premiere">Movie Premiere</option>
+      </select>
+      <label for="eventSelect">Event</label>
+    </div>
+
+    <div class="input-group">
+      <select id="eventDay" required>
+        <option value="" disabled selected>Select Day/Time</option>
+      </select>
+      <label for="eventDay">Day / Time</label>
+    </div>
+
+    <div class="input-group">
+      <label>Select Seat Type:</label>
+      <div class="seat-types">
+        <button type="button" class="seatType" data-price="50">Standard ($50)</button>
+        <button type="button" class="seatType" data-price="100">Premium ($100)</button>
+        <button type="button" class="seatType" data-price="150">VIP ($150)</button>
+      </div>
+    </div>
+
+    <div class="input-group">
+      <label>Select Seats:</label>
+      <div id="seatGrid" class="seat-grid"></div>
+    </div>
+
+    <div class="input-group">
+      <label for="ticketCount">Number of Tickets:</label>
+      <input type="number" id="ticketCount" min="1" max="10" value="1" placeholder=" ">
+    </div>
+
+    <div class="summary" id="summary"></div>
+
+    <button type="submit">Book Tickets</button>
+  </form>
+  <div id="bookingMessage" class="message"></div>
+</div>
+
+<!-- Ticket Popup -->
+<div id="ticketPopup" class="ticket-popup">
+  <div class="ticket-content">
+    <h2>🎉 Ticket Confirmed!</h2>
+    <p id="ticketDetails"></p>
+    <button onclick="closeTicketPopup()">Close</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

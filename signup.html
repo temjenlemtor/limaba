@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fancy Signup Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <h2>Create Account</h2>
+            <p class="subtitle">Sign up to get started</p>
+            <form id="signupForm">
+                <!-- Full Name -->
+                <div class="input-group">
+                    <input type="text" id="name" placeholder=" " required>
+                    <label for="name">Full Name</label>
+                </div>
+
+                <!-- Email -->
+                <div class="input-group">
+                    <input type="email" id="email" placeholder=" " required>
+                    <label for="email">Email</label>
+                </div>
+
+                <!-- Password -->
+                <div class="input-group">
+                    <input type="password" id="password" placeholder=" " required>
+                    <label for="password">Password</label>
+                    <span class="toggle-password" onclick="togglePassword('password', this)">👁️</span>
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="input-group">
+                    <input type="password" id="confirmPassword" placeholder=" " required>
+                    <label for="confirmPassword">Confirm Password</label>
+                    <span class="toggle-password" onclick="togglePassword('confirmPassword', this)">👁️</span>
+                </div>
+
+                <!-- Password strength -->
+                <div class="password-strength" id="strength"></div>
+
+                <!-- Button -->
+                <button type="submit" class="btn">Sign Up</button>
+            </form>
+            <p class="signup-text">Already have an account? <a href="login.html">Login</a></p>
+        </div>
+    </div>
+
+    <script>
+        // Toggle password visibility
+        function togglePassword(id, el){
+            const input = document.getElementById(id);
+            if(input.type === 'password'){
+                input.type = 'text';
+                el.textContent = '🙈';
+            } else {
+                input.type = 'password';
+                el.textContent = '👁️';
+            }
+        }
+
+        // Password strength checker
+        const passwordInput = document.getElementById('password');
+        const strengthBar = document.getElementById('strength');
+
+        passwordInput.addEventListener('input', () => {
+            const val = passwordInput.value;
+            let strength = 0;
+
+            if(val.length >= 6) strength++;
+            if(/[A-Z]/.test(val)) strength++;
+            if(/[0-9]/.test(val)) strength++;
+            if(/[\W]/.test(val)) strength++;
+
+            switch(strength){
+                case 0:
+                case 1:
+                    strengthBar.textContent = "Weak";
+                    strengthBar.style.color = "red";
+                    break;
+                case 2:
+                    strengthBar.textContent = "Moderate";
+                    strengthBar.style.color = "orange";
+                    break;
+                case 3:
+                case 4:
+                    strengthBar.textContent = "Strong";
+                    strengthBar.style.color = "green";
+                    break;
+            }
+        });
+
+        // Signup form validation
+        document.getElementById('signupForm').addEventListener('submit', function(e){
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if(password !== confirmPassword){
+                alert("Passwords do not match!");
+                return;
+            }
+
+            alert(`Account created for ${name} with Email: ${email}`);
+        });
+    </script>
+</body>
+</html>
